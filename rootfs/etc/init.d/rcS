@@ -1,0 +1,19 @@
+#!/bin/sh
+# Сценарий автозагрузки
+
+echo "Starting system..."
+
+# Монтируем /proc, /sys, /dev
+/bin/mount -t proc none /proc
+/bin/mount -t sysfs none /sys
+/bin/mount -t devtmpfs devtmpfs /dev
+
+# Настройка локальной сети
+ifconfig lo 127.0.0.1 up
+
+# Поднимаем eth0 (если доступно)
+ifconfig eth0 up 2>/dev/null
+udhcpc -i eth0 -b 2>/dev/null
+
+# Запускаем шелл
+/bin/sh
