@@ -8,12 +8,12 @@ echo "Starting system..."
 /bin/mount -t sysfs none /sys
 /bin/mount -t devtmpfs devtmpfs /dev
 
-# Настройка локальной сети
-ifconfig lo 127.0.0.1 up
-
-# Поднимаем eth0 (если доступно)
-ifconfig eth0 up 2>/dev/null
-udhcpc -i eth0 -b 2>/dev/null
+# === НАСТРОЙКА СЕТИ (статическая) ===
+ifconfig eth0 192.165.2.100 netmask 255.255.255.0 up
+route add default gw 192.165.2.3
+# Добавляем ARP-запись для хоста (если нужно)
+arp -s 192.165.2.13 3c:7c:3f:be:7a:fb 2>/dev/null
+echo "Network configured: 192.165.2.100"
 
 # Запускаем шелл
 /bin/sh
