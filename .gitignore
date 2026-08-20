@@ -1,0 +1,12 @@
+*.jffs2
+*.o
+*.ko
+*.so
+*.swp
+*.swo
+*.log
+/tmp/
+/linux-*/
+/u-boot-*/
+/busybox-*/
+/srv/tftp/

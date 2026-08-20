@@ -1,0 +1,16 @@
+#!/bin/sh
+echo "Starting system..."
+
+/bin/mount -t proc none /proc
+/bin/mount -t sysfs none /sys
+/bin/mount -t devtmpfs devtmpfs /dev
+
+ifconfig eth0 192.165.2.100 netmask 255.255.255.0 up
+route add default gw 192.165.2.1
+echo "Network configured: 192.165.2.100"
+
+mount /dev/mmcblk0p4 /mnt/sd 2>/dev/null
+
+busybox httpd -h /mnt/sd/www -p 80 -v -c /etc/httpd.conf &
+
+/bin/sh
